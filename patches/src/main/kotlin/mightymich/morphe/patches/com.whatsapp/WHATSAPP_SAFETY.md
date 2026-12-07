@@ -1,4 +1,4 @@
-# WhatsApp Messenger Patches — Quick Safety Heads-Up
+# WhatsApp Messenger Patches - Quick Safety Heads-Up
 
 Hey, just a quick heads-up - for now, be careful when using my WhatsApp Messenger patches and keep your account safety in mind. This also applies to linking devices (like adding linked devices in WhatsApp). Some people ran into account bans recently, so don't go crazy with it and definitely don't test on a number you can't afford to lose.
 
