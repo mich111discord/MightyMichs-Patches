@@ -42,9 +42,9 @@ Or
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.20.0](https://github.com/mich111discord/MightyMichs-Patches/releases/tag/v1.20.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;92 patches total
+> **[v1.21.0](https://github.com/mich111discord/MightyMichs-Patches/releases/tag/v1.21.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;100 patches total
 <details open>
-<summary>📦 WhatsApp&nbsp;&nbsp;•&nbsp;&nbsp;13 patches</summary>
+<summary>📦 WhatsApp&nbsp;&nbsp;•&nbsp;&nbsp;20 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -55,15 +55,22 @@ Or
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [App icon](#app-icon) | Choose a blue/red/gold launcher icon, or pick a PNG from your phone. | • Style<br>• Custom icon PNG |
-| [Bypass software expired / force update](#bypass-software-expired-force-update) | Skips client-side software-expired, force-upgrade, and registration version-block dialogs so OTP is less likely to fail on version. Soft-success. Prefer a current base APK (2.26.46.82+ / 2.26.47.82). |  |
+| [Black AMOLED theme (Experimental)](#black-amoled-theme-experimental) | Forces dark / night mode gates and depends on pure-black color resources for OLED. Experimental — may miss some screens. |  |
+| [Black AMOLED theme (resources)](#black-amoled-theme-resources) | Sets common background / surface colors to pure black for OLED. Pairs with the night-mode gate patch. Experimental. |  |
+| [Bypass software expired / force update](#bypass-software-expired-force-update) | Skips client-side software-expired, force-upgrade, and OTP version-block dialogs on 2.26.48.x ("Something is wrong with your version…"). Soft-success. Keep a current base APK. |  |
 | [Enable local backup (gates)](#enable-local-backup-gates) | Soft-bypasses client gates that block local chat backup when Google Drive / Play Services appear missing. Prefer offline Databases folder. |  |
 | [Enable local backup (manifest)](#enable-local-backup-manifest) | Sets android:allowBackup=true so the package can participate in device backup agents (Seedvault / adb). Does not implement Drive. |  |
+| [Enable scheduled messages (Experimental)](#enable-scheduled-messages-experimental) | Forces local is_scheduled_messages / schedule entry gates. Server may still block create/send. Soft-success on 2.26.48.x. |  |
+| [Freeze last seen (Experimental)](#freeze-last-seen-experimental) | Stops sending last-seen presence updates when possible. Soft-success on 2.26.48.x. | • Freeze last seen |
+| [HD media (Experimental)](#hd-media-experimental) | Forces local HD / original media quality gates. Server may still recompress. Soft-success. | • Prefer original quality |
 | [Keep deleted messages](#keep-deleted-messages) | Show messages that were deleted for everyone. Client-side only; already-wiped history cannot be restored. | • Highlight deleted messages |
 | [MicroG compatibility](#microg-compatibility) | Treats Google Play Services checks as successful so WhatsApp works better with microG. Does not replace microG itself. |  |
 | [Mods settings entry](#mods-settings-entry) | Placeholder: adds the MightyMich strings but does not inject a Settings row yet. Disabled by default so it cannot be mistaken for a working UI patch. |  |
 | [Mods settings resources](#mods-settings-resources) | Adds English strings for the planned MightyMich section in WhatsApp Settings. |  |
+| [Raise linked devices limit (Experimental)](#raise-linked-devices-limit-experimental) | Raises client-side linked PC/Web device limit (option Max linked devices, default 10). Server may still cap companions. Soft-success on 2.26.48.x. | • Max linked devices |
 | [Read receipts](#read-receipts) | Blocks outgoing read receipts (blue ticks). Local read state is kept. |  |
 | [Remove Meta AI](#remove-meta-ai) | Hides Meta AI on the chats home screen (FAB / pill), related hub entry points, and common feature gates. Does not delete existing Meta AI chats. | • Aggressive hide |
+| [Spoof shared location (Experimental)](#spoof-shared-location-experimental) | Optional one-shot location pin helpers (lat/lng options). USE ONLY LAWFULLY AND ETHICALLY under local law. Soft-success. Live location not supported. | • Snapshot latitude<br>• Snapshot longitude |
 | [Typing indicator](#typing-indicator) | If enabled, others won't see when you are typing. |  |
 | [Usage data](#usage-data) | Disables Falco analytics event logging and uploads. Leaves crash reporting and core WAM/registration telemetry alone. |  |
 | [View once media](#view-once-media) | Allow reopening and saving view once photos and videos. |  |
@@ -103,7 +110,7 @@ Or
 </details>
 
 <details open>
-<summary>📦 Adobe Lightroom&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<summary>📦 Adobe Lightroom&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -113,6 +120,7 @@ Or
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Bypass Play installer / integrity check](#bypass-play-installer-integrity-check) | Skips client checks that force a Play Store reinstall after sideload (getInstallerPackageName / integrity / redirect-to-playstore). Soft-success on 12.0.x. |  |
 | [Bypass force update (Lightroom)](#bypass-force-update-lightroom) | Skips client force-update / outdated checks that block export. Soft-success. |  |
 | [Unlock Lightroom Premium](#unlock-lightroom-premium) | Forces local premium / paid entitlement checks so exports and paid tools unlock offline. Cloud AI quotas may still apply. Soft-success. |  |
 
