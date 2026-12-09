@@ -3,7 +3,6 @@ package mightymich.morphe.patches.com.whatsapp
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
-import app.morphe.util.asSequence
 import org.w3c.dom.Element
 
 /**
@@ -26,6 +25,7 @@ val enableAmoledThemeResourcePatch = resourcePatch(
 
     execute {
         val pureBlack = "#FF000000"
+        // Names commonly used for chat list / conversation chrome across WA builds
         val blackKeys = setOf(
             "primary_surface",
             "primary_surface_elevation",
@@ -70,9 +70,10 @@ val enableAmoledThemeResourcePatch = resourcePatch(
                             lower.contains("chat_bg") ||
                             lower.contains("panel_bg")
                         ) {
+                            // Keep pure red/green status accents alone
                             if (lower.contains("unread") || lower.contains("online") ||
                                 lower.contains("accent") || lower.contains("teal") ||
-                                (lower.contains("green") && !lower.contains("background"))
+                                lower.contains("green") && !lower.contains("background")
                             ) {
                                 continue
                             }
@@ -84,6 +85,7 @@ val enableAmoledThemeResourcePatch = resourcePatch(
             }
         }
 
+        // Default + night / values-night packs when present
         for (path in listOf(
             "res/values/colors.xml",
             "res/values-night/colors.xml",
@@ -171,5 +173,6 @@ val enableAmoledThemeBytecodePatch = bytecodePatch(
                 }
             }
         }
+        // Soft-success
     }
 }
