@@ -44,32 +44,20 @@ val fixLoginPlayIntegrityPatch = bytecodePatch(
 
         var hits = 0
         val seen = mutableSetOf<String>()
-
         val markers = listOf(
-            "SAFETYNET_REQUESTFIREBASESMS_FALSE",
-            "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE",
-            "SAFETYNET_BASICINTEGRITY_FALSE",
-            "SAFETYNET_CTSPROFILEMATCH_FALSE",
-            "SAFETYNET_BASICINTEGRITY_CTSPROFILEMATCH_FALSE",
-            "SAFETYNET_NULL_JWS",
-            "SAFETYNET_JSON_EXCEPTION",
-            "SAFETYNET_CANT_SPLIT",
-            "SAFETYNET_EXCEPTION_",
-            "PLAYINTEGRITY_FAILED_EXCEPTION_",
-            "PLAYINTEGRITY_TOKEN_NULL",
-            "PLAYINTEGRITY_EXCEPTION_",
-            "PLAYINTEGRITY_FAILED_EXCEPTION_NULL",
-            "PLAYINTEGRITY_FAILED_EXCEPTION_NOPROJECT",
-            "TL_auth_requestFirebaseSms",
+            "SAFETYNET_REQUESTFIREBASESMS",
+            "PLAYINTEGRITY_REQUESTFIREBASESMS",
+            "SAFETYNET_BASICINTEGRITY",
+            "PLAYINTEGRITY",
             "requestFirebaseSms",
-            "auth.requestFirebaseSms",
-            "Resend firebase sms because",
-            "SafetyNet.API",
-            "StandardIntegrityToken",
-            "IntegrityTokenRequest",
-            "OnRequestIntegrityTokenCallback",
             "basicIntegrity",
             "ctsProfileMatch",
+            "PlayIntegrity",
+            "SafetyNet",
+            "IntegrityManager",
+            "IntegrityTokenRequest",
+            "FIREBASE_SMS",
+            "auth.sendCode",
         )
 
         for (marker in markers) {
@@ -83,10 +71,11 @@ val fixLoginPlayIntegrityPatch = bytecodePatch(
                 val t = def.type
                 if (t.startsWith("Landroid") || t.startsWith("Landroidx") ||
                     t.startsWith("Ljava") || t.startsWith("Lkotlin") ||
-                    t.startsWith("Lcom/google/android/gms") ||
-                    t.startsWith("Lcom/google/android/play/core")
+                    t.startsWith("Lcom/google/android/gms")
                 ) {
-                    if (!t.contains("telegram") && !t.contains("org/telegram")) {
+                    if (!t.contains("safetynet") && !t.contains("integrity") &&
+                        !t.contains("telegram")
+                    ) {
                         continue
                     }
                 }
@@ -108,38 +97,25 @@ val fixLoginPlayIntegrityPatch = bytecodePatch(
                     try {
                         if (method.returnType == "Z") {
                             when {
-                                nl.contains("basicintegrity") ||
-                                    nl.contains("ctsprofilematch") ||
-                                    nl.contains("passintegrity") ||
-                                    nl.contains("integrityok") ||
-                                    nl.contains("isofficial") ||
-                                    nl.contains("issafetynetok") ||
-                                    nl.contains("playintegrityok") ||
-                                    (nl.contains("integrity") &&
-                                        (nl.startsWith("is") || nl.startsWith("has") ||
-                                            nl.startsWith("check")) &&
-                                        !nl.contains("fail") && !nl.contains("error")) ||
+                                nl.contains("basicintegrity") || nl.contains("ctsprofile") ||
                                     nl.contains("requestfirebasesms") ||
-                                    (nl.contains("firebase") && nl.contains("sms") &&
-                                        (nl.startsWith("is") || nl.startsWith("can") ||
-                                            nl.startsWith("should"))) -> {
+                                    (nl.contains("integrity") && (nl.startsWith("is") || nl.startsWith("has") ||
+                                        nl.startsWith("check") || nl.startsWith("get"))) ||
+                                    nl.contains("allowfirebasesms") || nl.contains("cansendsms") -> {
                                     method.addInstructions(0, returnTrue)
                                     hits++
                                 }
-                                nl.contains("integrityfail") ||
-                                    nl.contains("integrityerror") ||
-                                    nl.contains("safetynetfail") ||
-                                    nl.contains("tokennull") ||
-                                    (nl.contains("failed") && nl.contains("integrity")) -> {
+                                nl.contains("integrityfailed") || nl.contains("safetynetfailed") ||
+                                    nl.contains("blocklogin") || nl.contains("mustverify") -> {
                                     method.addInstructions(0, returnFalse)
                                     hits++
                                 }
                             }
                         }
                         if (method.returnType == "V" && method.parameterTypes.size <= 2) {
-                            if ((nl.contains("handlesafetynet") || nl.contains("handleplayintegrity") ||
-                                    nl.contains("onintegrityfail") || nl.contains("onsafetynetfail")) &&
-                                (nl.startsWith("on") || nl.startsWith("handle") || nl.startsWith("log"))
+                            if (nl.contains("onintegrityfail") || nl.contains("handlesafetynet") ||
+                                nl.contains("showintegrityerror") ||
+                                (nl.contains("fail") && nl.contains("integrity"))
                             ) {
                                 method.addInstructions(0, returnVoid)
                                 hits++
@@ -150,5 +126,6 @@ val fixLoginPlayIntegrityPatch = bytecodePatch(
                 }
             }
         }
+        // Soft-success
     }
 }
