@@ -1,3 +1,13 @@
+## [1.20.0](https://github.com/mich111discord/MightyMichs-Patches/compare/v1.19.0...v1.20.0) (2026-12-09)
+
+### ✨ New Features
+
+* Knowunity Unlock Premium (Pro/Max options) ([4375af4](https://github.com/mich111discord/MightyMichs-Patches/commit/4375af45cced17e2c175b84ca4a7341f036eafff))
+* Lightroom 12.0.11 targets + WhatsApp 2.26.48.72 compatibility ([9090c7b](https://github.com/mich111discord/MightyMichs-Patches/commit/9090c7bf92f214ee958e6e416e4d695306207a73))
+* Mouse Jiggler unlock premium (RevenueCat isActive) ([75b5b94](https://github.com/mich111discord/MightyMichs-Patches/commit/75b5b9449f8cfc62719d19cf053cbbb9ff7479cb))
+* Telegram Fix login Play Integrity ([#80](https://github.com/mich111discord/MightyMichs-Patches/issues/80)) and Knowunity compatibility ([ff52ac5](https://github.com/mich111discord/MightyMichs-Patches/commit/ff52ac5c72a903d412dff8b4ea790020305954d1))
+* Telegram Fix login Play Integrity / SafetyNet ([#80](https://github.com/mich111discord/MightyMichs-Patches/issues/80)) ([a21c507](https://github.com/mich111discord/MightyMichs-Patches/commit/a21c507b5a0d77d372efdcb25d73ac7e2131c463))
+
 ## [1.19.0](https://github.com/mich111discord/MightyMichs-Patches/compare/v1.18.1...v1.19.0) (2026-12-03)
 
 ### 🐛 Bug Fixes

@@ -42,15 +42,15 @@ Or
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.19.0](https://github.com/mich111discord/MightyMichs-Patches/releases/tag/v1.19.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;89 patches total
+> **[v1.20.0](https://github.com/mich111discord/MightyMichs-Patches/releases/tag/v1.20.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;92 patches total
 <details open>
 <summary>📦 WhatsApp&nbsp;&nbsp;•&nbsp;&nbsp;13 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 2.26.47.82 | 2.26.46.82 | 🧪&nbsp;2.26.46.0 | 2.26.45.99 | 2.26.45.93 | 2.26.43.76 | 2.26.43.75 | 🧪&nbsp;2.26.43.74 | 🧪&nbsp;2.26.43.72 | 🧪&nbsp;2.26.44.70 | 🧪&nbsp;2.26.42.70 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2.26.48.72 | 2.26.47.82 | 2.26.46.82 | 🧪&nbsp;2.26.46.0 | 2.26.45.99 | 2.26.45.93 | 2.26.43.76 | 2.26.43.75 | 🧪&nbsp;2.26.43.74 | 🧪&nbsp;2.26.43.72 | 🧪&nbsp;2.26.44.70 | 🧪&nbsp;2.26.42.70 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -108,8 +108,8 @@ Or
 
 **🎯 Supported versions:**
 
-| 12.0.02 | 🧪&nbsp;12.0.0 | 🧪&nbsp;9.1.1 |
-| :---: | :---: | :---: |
+| 12.0.11 | 12.0.02 | 🧪&nbsp;12.0.0 | 🧪&nbsp;9.1.1 |
+| :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -182,6 +182,22 @@ Or
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Enable premium license](#enable-premium-license) | Best-effort unlock of ESET premium UI / client-side license flags. Native libems + server checks may still limit some features. |  |
+
+</details>
+
+<details open>
+<summary>📦 Telegram&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 13.4.6 | 🧪&nbsp;13.4.5 | 🧪&nbsp;13.4.4 | 🧪&nbsp;13.3.0 |
+| :---: | :---: | :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Fix login (Play Integrity / SafetyNet)](#fix-login-play-integrity-safetynet) | Unsticks phone-number login after re-sign by softening SafetyNet / Play Integrity gates used for Firebase SMS (issue #80). Soft-success on 13.4.6. |  |
+| [Unlock Telegram Premium](#unlock-telegram-premium) | Unlocks Telegram Premium features by forcing isPremium() to return true. |  |
 
 </details>
 
@@ -343,6 +359,21 @@ Or
 </details>
 
 <details open>
+<summary>📦 Mouse Jiggler&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 1.0.94 | 🧪&nbsp;1.0.93 | 🧪&nbsp;1.0.92 |
+| :---: | :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Premium](#unlock-premium) | Unlocks Mouse Jiggler Premium by forcing RevenueCat entitlement isActive gates. Soft-success on 1.0.94+ Flutter builds. |  |
+
+</details>
+
+<details open>
 <summary>📦 Call Filter&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
 
@@ -429,6 +460,21 @@ Or
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Unlock Premium](#unlock-premium) | Forces DramaBox VIP checks and unlocks section/chapter lock flags so premium episodes do not freeze. Server-side DRM may still apply. |  |
+
+</details>
+
+<details open>
+<summary>📦 Knowunity&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 6.49.6 | 🧪&nbsp;6.49.5 | 🧪&nbsp;6.49.4 | 🧪&nbsp;6.48.5 |
+| :---: | :---: | :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Unlock Premium](#unlock-premium) | Unlocks Knowunity Pro (and optional Max flags) via local isPro / isMax / RevenueCat isActive gates. Soft-success on 6.49.6. | • Unlock Pro<br>• Unlock Max (experimental) |
 
 </details>
 
@@ -751,21 +797,6 @@ Or
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Unlock SVIP Features](#unlock-svip-features) | Unlocks Huanxiu SVIP by forcing getSvipStatus to return 3 (SVIP). |  |
-
-</details>
-
-<details open>
-<summary>📦 Telegram&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**🎯 Supported versions:**
-
-| 12.10.1 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Unlock Telegram Premium](#unlock-telegram-premium) | Unlocks Telegram Premium features by forcing isPremium() to return true. |  |
 
 </details>
 
