@@ -26,7 +26,6 @@ val enableAmoledThemeResourcePatch = resourcePatch(
 
     execute {
         val pureBlack = "#FF000000"
-        // Names commonly used for chat list / conversation chrome across WA builds
         val blackKeys = setOf(
             "primary_surface",
             "primary_surface_elevation",
@@ -39,53 +38,72 @@ val enableAmoledThemeResourcePatch = resourcePatch(
             "conversation_row_background",
             "panel_background",
             "list_background",
-            "chat_background",
-            "wds_color_background",
+            "gray",
+            "gray_light",
+            "gray_dark",
             "wds_color_surface",
-            "colorSurface",
-            "colorBackground",
-            "color_background",
-            "color_surface",
+            "wds_color_background",
+            "wds_color_elevated_background",
+            "wds_color_chat_background",
+            "settings_background",
+            "status_bar_color",
+            "navigation_bar_color",
+            "action_bar_color",
+            "toolbar_color",
+            "primary_dark",
+            "black",
         )
-        document("res/values/colors.xml")?.documentElement?.childNodes?.asSequence()?.forEach { node ->
-            if (node is Element && node.tagName == "color") {
-                val name = node.getAttribute("name") ?: return@forEach
-                val lower = name.lowercase()
-                if (blackKeys.any { lower.contains(it.lowercase()) } ||
-                    (lower.contains("background") && !lower.contains("status") &&
-                        !lower.contains("accent") && !lower.contains("green"))
-                ) {
-                    if (lower.contains("accent") || lower.contains("primary_green") ||
-                        lower.contains("green") && !lower.contains("background")
-                    ) {
-                        return@forEach
+
+        fun recolor(documentName: String) {
+            try {
+                document(documentName).use { document ->
+                    val colors = document.getElementsByTagName("color")
+                    for (i in 0 until colors.length) {
+                        val node = colors.item(i) as? Element ?: continue
+                        val name = node.getAttribute("name")
+                        if (name.isNullOrEmpty()) continue
+                        val lower = name.lowercase()
+                        if (name in blackKeys ||
+                            lower.contains("background") ||
+                            lower.contains("surface") ||
+                            lower.endsWith("_bg") ||
+                            lower.contains("chat_bg") ||
+                            lower.contains("panel_bg")
+                        ) {
+                            if (lower.contains("unread") || lower.contains("online") ||
+                                lower.contains("accent") || lower.contains("teal") ||
+                                (lower.contains("green") && !lower.contains("background"))
+                            ) {
+                                continue
+                            }
+                            node.textContent = pureBlack
+                        }
                     }
-                    node.textContent = pureBlack
                 }
+            } catch (_: Exception) {
             }
         }
-        document("res/values-night/colors.xml")?.documentElement?.childNodes?.asSequence()?.forEach { node ->
-            if (node is Element && node.tagName == "color") {
-                val name = node.getAttribute("name") ?: return@forEach
-                val lower = name.lowercase()
-                if (blackKeys.any { lower.contains(it.lowercase()) } ||
-                    lower.contains("background") || lower.contains("surface")
-                ) {
-                    if (lower.contains("accent") || lower.contains("primary_green")) return@forEach
-                    node.textContent = pureBlack
-                }
-            }
+
+        for (path in listOf(
+            "res/values/colors.xml",
+            "res/values-night/colors.xml",
+            "res/values-v31/colors.xml",
+            "res/values-night-v31/colors.xml",
+        )) {
+            recolor(path)
         }
     }
 }
 
 @Suppress("unused")
 val enableAmoledThemeBytecodePatch = bytecodePatch(
-    name = "Black AMOLED theme (night mode)",
-    description = "Forces night / dark mode preference gates for AMOLED black theme. Experimental.",
+    name = "Black AMOLED theme (Experimental)",
+    description = "Forces dark / night mode gates and depends on pure-black color " +
+        "resources for OLED. Experimental — may miss some screens.",
     default = false,
 ) {
     compatibleWith(WhatsAppCompatibility.WHATSAPP)
+    dependsOn(enableAmoledThemeResourcePatch)
 
     execute {
         val returnTrue = """
@@ -96,20 +114,24 @@ val enableAmoledThemeBytecodePatch = bytecodePatch(
             const/4 v0, 0x0
             return v0
         """
+
         var hits = 0
         val seen = mutableSetOf<String>()
         val markers = listOf(
             "night_mode",
-            "NightMode",
+            "nightMode",
             "isNightMode",
             "dark_mode",
-            "DarkMode",
-            "ThemePreference",
-            "AppTheme",
+            "darkMode",
+            "isDarkMode",
+            "theme_mode",
+            "ThemeMode",
+            "force_dark",
             "FORCE_DARK",
             "ui_mode",
-            "UiModeManager",
+            "UI_MODE_NIGHT",
         )
+
         for (marker in markers) {
             val defs = try {
                 classDefByStrings(marker)
@@ -124,33 +146,30 @@ val enableAmoledThemeBytecodePatch = bytecodePatch(
                 ) {
                     continue
                 }
-                if (AccessFlags.INTERFACE.isSet(def.accessFlags)) continue
                 val clazz = try {
                     mutableClassDefBy(def)
                 } catch (_: Exception) {
                     continue
                 }
                 for (method in clazz.methods) {
-                    if (AccessFlags.ABSTRACT.isSet(method.accessFlags)) continue
+                    if (method.parameterTypes.isNotEmpty()) continue
                     if (method.returnType != "Z") continue
-                    if (method.parameterTypes.size > 1) continue
-                    val nl = method.name.lowercase()
+                    val n = method.name.lowercase()
                     try {
-                        if (nl.contains("night") || nl.contains("dark") ||
-                            nl.contains("amoled") || nl.contains("blacktheme")
-                        ) {
-                            if (nl.contains("light") || nl.contains("day")) {
-                                method.addInstructions(0, returnFalse)
-                            } else {
-                                method.addInstructions(0, returnTrue)
+                        when {
+                            n.contains("night") || n.contains("dark") -> {
+                                if (n.contains("light") || n.contains("disable")) {
+                                    method.addInstructions(0, returnFalse)
+                                } else {
+                                    method.addInstructions(0, returnTrue)
+                                }
+                                hits++
                             }
-                            hits++
                         }
                     } catch (_: Exception) {
                     }
                 }
             }
         }
-        // Soft-success
     }
 }
