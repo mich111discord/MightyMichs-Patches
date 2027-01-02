@@ -6,6 +6,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/mich111discord/Mightymichs-Patches?style=for-the-badge&color=blueviolet&logo=github)](https://github.com/mich111discord/Mightymichs-Patches/releases/latest)
 [![Kotlin](https://img.shields.io/badge/Kotlin-0095D5?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/mich111discord/mightymichs-patches?utm_source=readme&utm_medium=badge)
 
 > [!WARNING]
 > **Please exercise caution for now.** I don't take any responsibility for using my Whatsapp patches and can't guarantee that your account won't get banned. Follow the discussion in [Issue #94](https://github.com/mich111discord/MightyMichs-Patches/issues/94).
